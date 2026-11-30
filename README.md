@@ -14,6 +14,13 @@
 - EEFBlock：`1×1 → PConv(n_div=4) → (DWConv3×3 + EdgeConv) → ECA → 1×1 → 残差`
 - EAF-IoU：`L_EAF = (1 − IoU·e^{1−IoU})^{1.2}`，`L_box = 7.5·L_EAF + 1.5·L_DFL`（DFL 区间数 16）
 
+### 模型结构
+
+![图 1  YOLOv10-FOD 整体架构](pic/fig1.png)
+
+*图 1　YOLOv10-FOD 整体架构：P2–P4 下采样替换为 SPDConv，主干 P4/P5 与颈部 P3/P4 的 C2f 替换为 EEFBlock，其余结构保持 YOLOv10 原状。*
+
+
 ## 实验结果
 
 测试集（520 张图像，单次实验）：
@@ -36,6 +43,12 @@
 | + EEFBlock | 0.762 | 0.580 | 2.262 | 7.6 |
 | + EAF-IoU | 0.785 | 0.627 | 2.769 | 8.8 |
 | + 三者联合 | 0.795 | 0.644 | 2.553 | 9.7 |
+
+### 特征响应可视化
+
+![图 2  FasterBlock 与 EEFBlock 的特征热力图对比](pic/fig2.png)
+
+*图 2　FasterBlock（中）与 EEFBlock（右）的特征热力图对比：EEFBlock 将观众席、广告牌等高频纹理抑制为低响应区域，目标响应更集中于真实标注框附近。*
 
 ## 环境
 
