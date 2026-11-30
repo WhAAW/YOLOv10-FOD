@@ -62,7 +62,9 @@ YOLOv10-FOD/
 └── ultralytics/         # Ultralytics 代码库（含自定义模块与模型配置时需要在此扩展）
     ├── cfg/models/v10/  # YOLOv10 模型 yaml
     ├── nn/modules/      # 网络模块实现
-    └── ...
+        ├── spdconv.py   # SPDConv 实现
+        ├── eefblock.py  # EEFBlock（PConv + 双分支 + ECA）
+        └── eaf_iou.py   # EAF-IoU 与 DFL 联合损失  
 ```
 
 ## 使用
