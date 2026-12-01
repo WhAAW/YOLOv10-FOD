@@ -16,7 +16,7 @@
 
 ### 模型结构
 
-![图 1  YOLOv10-FOD 整体架构](pic/fig1.png)
+![图 1  YOLOv10-FOD 整体架构](./pic/fig1.png)
 
 *图 1　YOLOv10-FOD 整体架构：P2–P4 下采样替换为 SPDConv，主干 P4/P5 与颈部 P3/P4 的 C2f 替换为 EEFBlock，其余结构保持 YOLOv10 原状。*
 
